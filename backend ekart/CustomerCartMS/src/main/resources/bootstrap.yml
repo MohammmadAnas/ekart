@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: CustomerCartMS
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        prefer-ip-address: true
+        hostname: localhost
+        health-check-path: /Ekart/actuator/health
+        health-check-interval: 10s
+      config:
+        enabled: true
+        prefixes: config
+        default-context: application
+        format: YAML
+        profile-separator: '::'
+
+server:
+  port: 3335
